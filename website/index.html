@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Thi Trực Tuyến</title>
+
+</head>
+    <link rel="stylesheet" href="styles.css">
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">ThiTrựcTuyến.vn</div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Trang chủ</a></li>
+                    <li><a href="#" onclick="showPage('exam-list')">Danh sách đề thi</a></li>
+                    <li><a href="#" onclick="showPage('result')">Kết quả</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" onclick="showPage('login')">Đăng nhập</button>
+                <button class="btn btn-primary" onclick="showPage('register')">Đăng ký</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content - Các trang sẽ hiển thị ở đây -->
+    <main>
+        <!-- Trang chủ -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>HỆ THỐNG THI TRỰC TUYẾN</h1>
+                <p>Nền tảng ôn luyện và thi cử trực tuyến dành cho học sinh, sinh viên</p>
+                <button class="btn btn-primary" onclick="showPage('exam-list')">Bắt đầu ngay</button>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Đa dạng đề thi</h3>
+                    <p>Hàng trăm đề thi chất lượng từ các môn học khác nhau</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Thi ngay - Biết điểm liền</h3>
+                    <p>Kết quả thi được chấm tự động và hiển thị ngay sau khi nộp bài</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Học tập hiệu quả</h3>
+                    <p>Hệ thống báo cáo chi tiết giúp bạn cải thiện điểm yếu</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trang đăng nhập -->
+        <section id="login" class="page">
+            <div class="auth-container">
+                <h2>Đăng nhập hệ thống</h2>
+                <div class="form-group">
+                    <label for="username">Tên đăng nhập</label>
+                    <input type="text" id="username" placeholder="Nhập tên đăng nhập">
+                </div>
+                <div class="form-group">
+                    <label for="password">Mật khẩu</label>
+                    <input type="password" id="password" placeholder="Nhập mật khẩu">
+                </div>
+                <button class="btn btn-primary" style="width:100%;" onclick="login()">Đăng nhập</button>
+                <p style="text-align:center; margin-top:1rem;">
+                    Chưa có tài khoản? <a href="#" onclick="showPage('register')">Đăng ký ngay</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Trang danh sách đề thi -->
+        <section id="exam-list" class="page">
+            <div class="exams-header">
+                <h2>Danh sách đề thi</h2>
+                <div>
+                    <select id="subject-filter">
+                        <option value="all">Tất cả môn</option>
+                        <option value="math">Toán học</option>
+                        <option value="physics">Vật lý</option>
+                        <option value="chemistry">Hóa học</option>
+                        <option value="english">Tiếng Anh</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="exams-grid">
+                <div class="exam-card">
+                    <div class="exam-header">
+                        <h3>Toán học - Giữa kỳ 1</h3>
+                    </div>
+                    <div class="exam-body">
+                        <div class="exam-info">
+                            <span>Số câu:</span>
+                            <span>40 câu</span>
+                        </div>
+                        <div class="exam-info">
+                            <span>Thời gian:</span>
+                            <span>60 phút</span>
+                        </div>
+                        <div class="exam-info">
+                            <span>Độ khó:</span>
+                            <span>Trung bình</span>
+                        </div>
+                    </div>
+                    <div class="exam-footer">
+                        <button class="btn btn-primary" onclick="startExam('math')">Bắt đầu thi</button>
+                    </div>
+                </div>
+                
+                <div class="exam-card">
+                    <div class="exam-header">
+                        <h3>Vật lý - Chương 1</h3>
+                    </div>
+                    <div class="exam-body">
+                        <div class="exam-info">
+                            <span>Số câu:</span>
+                            <span>30 câu</span>
+                        </div>
+                        <div class="exam-info">
+                            <span>Thời gian:</span>
+                            <span>45 phút</span>
+                        </div>
+                        <div class="exam-info">
+                            <span>Độ khó:</span>
+                            <span>Khó</span>
+                        </div>
+                    </div>
+                    <div class="exam-footer">
+                        <button class="btn btn-primary" onclick="startExam('physics')">Bắt đầu thi</button>
+                    </div>
+                </div>
+                
+                <div class="exam-card">
+                    <div class="exam-header">
+                        <h3>Tiếng Anh - Bài kiểm tra 1</h3>
+                    </div>
+                    <div class="exam-body">
+                        <div class="exam-info">
+                            <span>Số câu:</span>
+                            <span>50 câu</span>
+                        </div>
+                        <div class="exam-info">
+                            <span>Thời gian:</span>
+                            <span>75 phút</span>
+                        </div>
+                        <div class="exam-info">
+                            <span>Độ khó:</span>
+                            <span>Dễ</span>
+                        </div>
+                    </div>
+                    <div class="exam-footer">
+                        <button class="btn btn-primary" onclick="startExam('english')">Bắt đầu thi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trang làm bài -->
+        <section id="exam" class="page">
+            <div class="exam-container">
+                <h2 class="exam-title" id="exam-name">Đề thi Toán học - Giữa kỳ 1</h2>
+                <div class="timer" id="timer">60:00</div>
+                
+                <div class="question">
+                    <p><strong>Câu 1:</strong> Cho hàm số \( f(x) = x^2 - 4x + 3 \). Đạo hàm của hàm số tại x = 2 là:</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1a">
+                            <label for="q1a">A. 0</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1b">
+                            <label for="q1b">B. 1</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1c">
+                            <label for="q1c">C. 2</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1d">
+                            <label for="q1d">D. 3</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p><strong>Câu 2:</strong> Phương trình \( x^2 - 5x + 6 = 0 \) có nghiệm là:</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2a">
+                            <label for="q2a">A. x=1 và x=6</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2b">
+                            <label for="q2b">B. x=2 và x=3</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2c">
+                            <label for="q2c">C. x=-2 và x=-3</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2d">
+                            <label for="q2d">D. x=0 và x=5</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="submit-container">
+                    <button class="btn btn-primary" onclick="submitExam()">Nộp bài</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trang kết quả -->
+        <section id="result" class="page">
+            <div class="result-container">
+                <h2>Kết quả bài thi</h2>
+                <p>Môn: <strong>Toán học - Giữa kỳ 1</strong></p>
+                <div class="result-score">8.5/10</div>
+                <p>Chúc mừng bạn đã hoàn thành bài thi!</p>
+                
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span>Số câu đúng:</span>
+                        <span>17/20</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Thời gian hoàn thành:</span>
+                        <span>45 phút 32 giây</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Độ chính xác:</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Xếp hạng:</span>
+                        <span>Top 15%</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary review-btn" onclick="showPage('exam-list')">Làm đề khác</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Hệ Thống Thi Trực Tuyến. Tất cả quyền được bảo lưu.</p>
+    </footer>
+
+    <script>
+        // Hiển thị trang được chọn
+        function showPage(pageId) {
+            // Ẩn tất cả các trang
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Hiển thị trang được chọn
+            document.getElementById(pageId).classList.add('active');
+            
+            // Lưu trang hiện tại vào sessionStorage
+            sessionStorage.setItem('currentPage', pageId);
+        }
+
+        // Kiểm tra xem có trang nào đã được lưu trong session không
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedPage = sessionStorage.getItem('currentPage');
+            if (savedPage) {
+                showPage(savedPage);
+            }
+        });
+
+        // Chức năng đăng nhập
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                alert(`Đăng nhập thành công với tài khoản: ${username}`);
+                showPage('exam-list');
+            } else {
+                alert('Vui lòng nhập tên đăng nhập và mật khẩu');
+            }
+        }
+
+        // Bắt đầu làm bài thi trong meta..
+        function startExam(subject) {
+            // Thiết lập thời gian làm bài
+            timeLeft = 60 * 60; // 60 phút
+            
+            // Cập nhật tên đề thi
+            const examNameElement = document.getElementById('exam-name');
+            if (subject === 'math') {
+                examNameElement.textContent = 'Đề thi Toán học - Giữa kỳ 1';
+            } else if (subject === 'physics') {
+                examNameElement.textContent = 'Đề thi Vật lý - Chương 1';
+            } else if (subject === 'english') {
+                examNameElement.textContent = 'Đề thi Tiếng Anh - Bài kiểm tra 1';
+            }
+            
+            // Bắt đầu đếm ngược
+            startTimer();
+            
+            // Hiển thị trang làm bài
+            showPage('exam');
+        }
+
+        // Hẹn giờ làm bài
+        let timeLeft;
+        let timerInterval;
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            
+            timerInterval = setInterval(function() {
+                timeLeft--;
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        // Nộp bài
+        function submitExam() {
+            clearInterval(timerInterval);
+            
+            // Hiển thị kết quả
+            showPage('result');
+        }
+    </script>
+</body>
+</html>
